@@ -116,7 +116,7 @@ function site_announcements_check_for_update( $transient ) {
 
     $plugin_file = defined( 'SITE_ANNOUNCEMENTS_PLUGIN_FILE' ) ? plugin_basename( SITE_ANNOUNCEMENTS_PLUGIN_FILE ) : 'site-announcements/site-announcements.php';
 
-    $transient->response[ $plugin_file ] = array(
+    $transient->response[ $plugin_file ] = (object) array(
         'slug'         => 'site-announcements',
         'plugin'       => $plugin_file,
         'new_version'  => $release['version'],
