@@ -78,7 +78,7 @@ function site_announcements_get_github_release() {
     }
 
     if ( '' === $package ) {
-        $package = 'https://github.com/' . SITE_ANNOUNCEMENTS_GITHUB_REPO . '/archive/refs/tags/' . rawurlencode( $tag ) . '.zip';
+        $package = 'https://raw.githubusercontent.com/' . SITE_ANNOUNCEMENTS_GITHUB_REPO . '/' . rawurlencode( $tag ) . '/site-announcements.zip';
     }
 
     $html_url = isset( $body['html_url'] ) ? esc_url_raw( (string) $body['html_url'], array( 'https' ) ) : '';
