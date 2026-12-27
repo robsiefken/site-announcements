@@ -10,15 +10,14 @@ Download the repository ZIP from GitHub and upload it on **Plugins > Add New > U
 
 The plugin checks the latest public GitHub release through the GitHub API. New versions appear in **Dashboard > Updates** and on the Plugins screen. The plugin header and `Update URI` point to this repository, so WordPress does not check WordPress.org for updates.
 
-The updater uses a `.zip` asset attached to the GitHub release first. If the release has no ZIP asset, it uses the `site-announcements.zip` file in the release tag. Release data is cached for six hours. Click **Check Again** on the Updates screen to clear the release cache.
+The updater uses a `.zip` asset attached to the GitHub release first. If the release has no ZIP asset, it uses the GitHub tag archive ZIP and keeps the `site-announcements/` plugin folder name. Release data is cached for six hours. Click **Check Again** on the Updates screen to clear the release cache.
 
 ## Release steps
 
 1. Change `Version` in `site-announcements.php` and `SITE_ANNOUNCEMENTS_VERSION` to the new version.
-2. Build `site-announcements.zip` with the plugin files inside a top-level `site-announcements/` folder.
-3. Commit the changed files and `site-announcements.zip`.
-4. Create a public GitHub release with a tag such as `v1.1.1` and add release notes.
-5. Optionally attach `site-announcements.zip` to the release.
+2. Commit the changed files.
+3. Create a public GitHub release with a tag such as `v1.1.1` and add release notes.
+4. Optionally attach a plugin ZIP asset to the release. The ZIP must contain a top-level `site-announcements/` folder.
 
 ## Settings
 

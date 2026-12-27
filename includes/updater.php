@@ -78,7 +78,7 @@ function site_announcements_get_github_release() {
     }
 
     if ( '' === $package ) {
-        $package = 'https://raw.githubusercontent.com/' . SITE_ANNOUNCEMENTS_GITHUB_REPO . '/' . rawurlencode( $tag ) . '/site-announcements.zip';
+        $package = 'https://github.com/' . SITE_ANNOUNCEMENTS_GITHUB_REPO . '/archive/refs/tags/' . rawurlencode( $tag ) . '.zip';
     }
 
     $html_url = isset( $body['html_url'] ) ? esc_url_raw( (string) $body['html_url'], array( 'https' ) ) : '';
@@ -175,6 +175,28 @@ function site_announcements_plugins_api( $result, $action, $args ) {
             'changelog'   => $changelog,
         ),
     );
+}
+
+/**
+ * Use the plugin folder name when WordPress extracts a GitHub tag archive.
+ */
+add_filter( 'upgrader_source_selection', 'site_announcements_fix_update_source', 10, 4 );
+function site_announcements_fix_update_source( $source, $remote_source, $upgrader, $hook_extra ) {
+    $plugin_file = defined( 'SITE_ANNOUNCEMENTS_PLUGIN_FILE' ) ? plugin_basename( SITE_ANNOUNCEMENTS_PLUGIN_FILE ) : 'site-announcements/site-announcements.php';
+    if ( ! is_array( $hook_extra ) || empty( $hook_extra['plugin'] ) || $plugin_file !== $hook_extra['plugin'] ) {
+        return $source;
+    }
+
+    $desired = trailingslashit( $remote_source ) . dirname( $plugin_file );
+    if ( untrailingslashit( $source ) === untrailingslashit( $desired ) ) {
+        return $source;
+    }
+
+    if ( is_dir( $source ) && ! file_exists( $desired ) && @rename( $source, $desired ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+        return trailingslashit( $desired );
+    }
+
+    return $source;
 }
 
 /**
